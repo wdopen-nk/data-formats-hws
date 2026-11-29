@@ -32,44 +32,44 @@ dealership:ostrava a schema:AutoDealer ;
 # Employees
 
 person:jan-novak a ex:Employee, schema:Person ;
-    rdfs:label "Jan Novak" ;
-    schema:givenName "Jan" ;
-    schema:familyName "Novak" ;
+    rdfs:label "Jan Novak"@en ;
+    schema:givenName "Jan"@en ;
+    schema:familyName "Novak"@en ;
     vcard:hasTelephone <tel:+420774034587>, <tel:+420356756489> ;
     schema:worksFor dealership:praha .
 
 person:petra-maximoff a ex:Employee, schema:Person ;
-    rdfs:label "Petra Maximoff" ;
-    schema:givenName "Petra" ;
-    schema:familyName "Maximoff" ;
+    rdfs:label "Petra Maximoff"@en ;
+    schema:givenName "Petra"@en ;
+    schema:familyName "Maximoff"@en ;
     vcard:hasTelephone <tel:+420602555666> ;
     schema:worksFor dealership:praha .
 
 person:thomas-wayne a ex:Employee, schema:Person ;
-    rdfs:label "Thomas Wayne" ;    
-    schema:givenName "Thomas" ;
-    schema:familyName "Wayne" ;
+    rdfs:label "Thomas Wayne"@en ;    
+    schema:givenName "Thomas"@en ;
+    schema:familyName "Wayne"@en ;
     schema:worksFor dealership:brno .
 
 # Customers
 
 person:bruce-churkobesovich a ex:Customer, schema:Person ;
-    rdfs:label "Bruce Churkobesovich" ;
-    schema:givenName "Bruce" ;
-    schema:familyName "Churkobesovich" ;
+    rdfs:label "Bruce Churkobesovich"@en ;
+    schema:givenName "Bruce"@en ;
+    schema:familyName "Churkobesovich"@en ;
     vcard:hasTelephone <tel:+420603777888> ;
     ex:regularCustomerOf dealership:praha, dealership:brno .
 
 person:martin-prochazka a ex:Customer, schema:Person ;
-    rdfs:label "Martin Prochazka" ;
-    schema:givenName "Martin" ;
-    schema:familyName "Prochazka" ;
+    rdfs:label "Martin Prochazka"@en ;
+    schema:givenName "Martin"@en ;
+    schema:familyName "Prochazka"@en ;
     ex:regularCustomerOf dealership:praha .
 
 person:alice-kucerova a ex:Customer, schema:Person ;
-    rdfs:label "Alice Kucerova" ;
-    schema:givenName "Alice" ;
-    schema:familyName "Kucerova" ;
+    rdfs:label "Alice Kucerova"@en ;
+    schema:givenName "Alice"@en ;
+    schema:familyName "Kucerova"@en ;
     vcard:hasTelephone <tel:+420604999345> .
 
 # Car models
