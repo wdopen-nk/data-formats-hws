@@ -77,7 +77,7 @@
         <xs:attribute name="iri" type="dealershipIri" use="required"/>
     </xs:complexType>
 
-    <!-- =========== root =============== -->
+    <!-- =========== Root =============== -->
 
     <xs:element name="dealerships">
         <xs:complexType>

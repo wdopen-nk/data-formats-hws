@@ -78,7 +78,7 @@
         </xs:complexContent>
     </xs:complexType>
 
-    <!-- ============== root ===========-->
+    <!-- ============== Root ===========-->
 
     <xs:element name="customers">
         <xs:complexType>
