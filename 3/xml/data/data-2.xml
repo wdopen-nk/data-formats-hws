@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../schemas/schema-2.xsd">
+
+    <customer iri="http://example.org/resource/person/bruce-churkobesovich">
+        <firstName xml:lang="en">Bruce</firstName>
+        <lastName xml:lang="en">Churkobesovich</lastName>
+        <phoneNumber>+420603777888</phoneNumber>
+        <regularCustomerOf iri="http://example.org/resource/dealership/praha"/>
+        <regularCustomerOf iri="http://example.org/resource/dealership/brno"/>
+    </customer>
+
+    <customer iri="http://example.org/resource/person/martin-prochazka">
+        <firstName xml:lang="en">Martin</firstName>
+        <lastName xml:lang="en">Prochazka</lastName>
+        <regularCustomerOf iri="http://example.org/resource/dealership/praha"/>
+    </customer>
+
+    <customer iri="http://example.org/resource/person/alice-kucerova">
+        <firstName xml:lang="en">Alice</firstName>
+        <lastName xml:lang="en">Kucerova</lastName>
+        <phoneNumber>+420604999345</phoneNumber>
+    </customer>
+
+</customers>

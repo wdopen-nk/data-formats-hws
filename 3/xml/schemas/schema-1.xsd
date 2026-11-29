@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+  Hierarchy 1: Dealership -> Employee (full-time employee, 1..1 : 0..*)
+  every employee works full time for one dealership, so employees
+  are nested.
+
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+               schemaLocation="https://www.w3.org/2009/01/xml.xsd"/>
+
+    <!-- =========== simple types ============= -->
+
+    <xs:simpleType name="nonEmptyString">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="dealershipIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/dealership/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="personIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/person/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- phone number -->
+    <xs:simpleType name="phoneNumber">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+[0-9]{8,15}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- =========== complex types ================-->
+
+    <!-- text in natural language -->
+    <xs:complexType name="text">
+        <xs:simpleContent>
+            <xs:extension base="nonEmptyString">
+                <xs:attribute ref="xml:lang" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- person (abstract) -->
+    <xs:complexType name="person" abstract="true">
+        <xs:sequence>
+            <xs:element name="firstName" type="text"/>
+            <xs:element name="lastName" type="text"/>
+            <xs:element name="phoneNumber" type="phoneNumber" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="iri" type="personIri" use="required"/>
+    </xs:complexType>
+
+    <!-- employee: a person with no attributes of its own -->
+    <xs:complexType name="employee">
+        <xs:complexContent>
+            <xs:extension base="person"/>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="dealership">
+        <xs:sequence>
+            <xs:element name="name" type="text"/>
+            <xs:element name="address" type="text"/>
+            <xs:element name="foundedDate" type="xs:date"/>
+            <!-- full-time employee: 0..* employees per dealership -->
+            <xs:element name="employee" type="employee" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="iri" type="dealershipIri" use="required"/>
+    </xs:complexType>
+
+    <!-- =========== root =============== -->
+
+    <xs:element name="dealerships">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dealership" type="dealership" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+        <!-- each entity appears only once -->
+        <xs:unique name="uniqueIri">
+            <xs:selector xpath="dealership | dealership/employee"/>
+            <xs:field xpath="@iri"/>
+        </xs:unique>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,3 @@
+(: Names of dealerships that have at least one employee and where every
+   employee can be reached by phone (has at least one phone number) :)
+//dealership[employee and (every $e in employee satisfies $e/phoneNumber)]/name/text()

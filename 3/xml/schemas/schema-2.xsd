@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+  Hierarchy 2: Customer -> Dealership (regular customer, 0..* : 0..*)
+  customer can exist without any dealership, so customers form their own hierarchy
+  dealerships are stored in hierarchy 1 and are only referenced here by their iri.
+
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+               schemaLocation="https://www.w3.org/2009/01/xml.xsd"/>
+
+
+    <!-- ========== simple types ============== -->
+
+    <xs:simpleType name="nonEmptyString">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="dealershipIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/dealership/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="personIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/person/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- phone number -->
+    <xs:simpleType name="phoneNumber">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+[0-9]{8,15}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ============= complex types =============== -->
+
+    <!-- text in natural language -->
+    <xs:complexType name="text">
+        <xs:simpleContent>
+            <xs:extension base="nonEmptyString">
+                <xs:attribute ref="xml:lang" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- reference to a dealership stored in hierarchy 1 -->
+    <xs:complexType name="dealershipRef">
+        <xs:attribute name="iri" type="dealershipIri" use="required"/>
+    </xs:complexType>
+
+    <!-- person (abstract) -->
+    <xs:complexType name="person" abstract="true">
+        <xs:sequence>
+            <xs:element name="firstName" type="text"/>
+            <xs:element name="lastName" type="text"/>
+            <xs:element name="phoneNumber" type="phoneNumber" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="iri" type="personIri" use="required"/>
+    </xs:complexType>
+
+    <!-- customer: a person plus dealerships, it is a regular customer of -->
+    <xs:complexType name="customer">
+        <xs:complexContent>
+            <xs:extension base="person">
+                <xs:sequence>
+                    <!-- regular customer: 0..* dealerships per customer -->
+                    <xs:element name="regularCustomerOf" type="dealershipRef"
+                                minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- ============== root ===========-->
+
+    <xs:element name="customers">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="customer" type="customer" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+        <!-- each customer appears only once -->
+        <xs:unique name="uniqueCustomerIri">
+            <xs:selector xpath="customer"/>
+            <xs:field xpath="@iri"/>
+        </xs:unique>
+    </xs:element>
+
+</xs:schema>

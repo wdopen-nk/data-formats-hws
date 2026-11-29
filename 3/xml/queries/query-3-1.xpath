@@ -1,0 +1,3 @@
+(: Names of car models that have at least one car still in stock at a dealer
+   and at the same time at least one car that has already been sold to a buyer. :)
+//carModel[car/dealer and car/buyer]/modelName/text()

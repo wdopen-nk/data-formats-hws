@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dealerships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="../schemas/schema-1.xsd">
+
+    <dealership iri="http://example.org/resource/dealership/praha">
+        <name xml:lang="cs">AutoCentrum Praha</name>
+        <address xml:lang="cs">Pod Chodovem 1267/7, 140 00 Praha 4-Chodov</address>
+        <foundedDate>2003-05-17</foundedDate>
+        <employee iri="http://example.org/resource/person/jan-novak">
+            <firstName xml:lang="en">Jan</firstName>
+            <lastName xml:lang="en">Novak</lastName>
+            <phoneNumber>+420774034587</phoneNumber>
+            <phoneNumber>+420356756489</phoneNumber>
+        </employee>
+        <employee iri="http://example.org/resource/person/petra-maximoff">
+            <firstName xml:lang="en">Petra</firstName>
+            <lastName xml:lang="en">Maximoff</lastName>
+            <phoneNumber>+420602555666</phoneNumber>
+        </employee>
+    </dealership>
+
+    <dealership iri="http://example.org/resource/dealership/brno">
+        <name xml:lang="cs">AutoCentrum Brno</name>
+        <address xml:lang="cs">Poříčí 805/1c, 603 00 Brno-střed</address>
+        <foundedDate>2009-03-12</foundedDate>
+        <employee iri="http://example.org/resource/person/thomas-wayne">
+            <firstName xml:lang="en">Thomas</firstName>
+            <lastName xml:lang="en">Wayne</lastName>
+        </employee>
+    </dealership>
+
+    <dealership iri="http://example.org/resource/dealership/ostrava">
+        <name xml:lang="cs">AutoCentrum Ostrava</name>
+        <address xml:lang="cs">Cihelní 3160/49b, 702 00 Moravská Ostrava a Přívoz</address>
+        <foundedDate>2016-10-03</foundedDate>
+    </dealership>
+
+</dealerships>

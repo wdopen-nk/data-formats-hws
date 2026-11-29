@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+  Hierarchy 3: CarModel -> Car (model, 1..1 : 0..*)
+               Car -> Dealership (dealer, 0..* : 0..1)   ref by IRI
+               Car -> Customer   (buyer,  0..* : 0..1)   ref by IRI
+  every car has exactly one model, so cars are nested inside their model
+  dealerships (hierarchy 1) and customers (hierarchy 2) are only referenced
+
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+               schemaLocation="https://www.w3.org/2009/01/xml.xsd"/>
+
+    <!-- ============ simple types ================ -->
+
+    <xs:simpleType name="nonEmptyString">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="carModelIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/car-model/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="carIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/car/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="dealershipIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/dealership/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="personIri">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="http://example\.org/resource/person/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- VIN: 17 characters, letters I, O and Q not used -->
+    <xs:simpleType name="vin">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-HJ-NPR-Z0-9]{17}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ================ complex types ================== -->
+
+    <!-- text in natural language -->
+    <xs:complexType name="text">
+        <xs:simpleContent>
+            <xs:extension base="nonEmptyString">
+                <xs:attribute ref="xml:lang" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- reference to a dealership stored in hierarchy 1 -->
+    <xs:complexType name="dealershipRef">
+        <xs:attribute name="iri" type="dealershipIri" use="required"/>
+    </xs:complexType>
+
+    <!-- reference to a customer stored in hierarchy 2 -->
+    <xs:complexType name="customerRef">
+        <xs:attribute name="iri" type="personIri" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="car">
+        <xs:sequence>
+            <xs:element name="color" type="text"/>
+            <xs:element name="manufacturedDate" type="xs:date"/>
+            <xs:element name="vin" type="vin"/>
+            <!-- dealer: the dealership holding the car in stock, 0..1 -->
+            <xs:element name="dealer" type="dealershipRef" minOccurs="0"/>
+            <!-- buyer: the customer who bought the car, 0..1 -->
+            <xs:element name="buyer" type="customerRef" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="iri" type="carIri" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="carModel">
+        <xs:sequence>
+            <xs:element name="modelName" type="text"/>
+            <xs:element name="debutDate" type="xs:date"/>
+            <!-- max engine power in kW -->
+            <xs:element name="enginePower" type="xs:positiveInteger"/>
+            <!-- model: 0..* cars per car model -->
+            <xs:element name="car" type="car" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="iri" type="carModelIri" use="required"/>
+    </xs:complexType>
+
+    <!-- ============= Root ================ -->
+
+    <xs:element name="carModels">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="carModel" type="carModel" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+        <!-- each entity appears only once -->
+        <xs:unique name="uniqueIri">
+            <xs:selector xpath="carModel | carModel/car"/>
+            <xs:field xpath="@iri"/>
+        </xs:unique>
+        <!-- no two cars share VIN -->
+        <xs:unique name="uniqueVin">
+            <xs:selector xpath="carModel/car"/>
+            <xs:field xpath="vin"/>
+        </xs:unique>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carModels xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../schemas/schema-3.xsd">
+
+    <carModel iri="http://example.org/resource/car-model/octavia-iv">
+        <modelName xml:lang="en">Octavia IV</modelName>
+        <debutDate>2019-11-11</debutDate>
+        <enginePower>110</enginePower>
+        <car iri="http://example.org/resource/car/1">
+            <color xml:lang="en">black</color>
+            <manufacturedDate>2024-02-12</manufacturedDate>
+            <vin>TMBAJ7NXXR0526018</vin>
+            <dealer iri="http://example.org/resource/dealership/praha"/>
+        </car>
+        <car iri="http://example.org/resource/car/2">
+            <color xml:lang="en">silver</color>
+            <manufacturedDate>2023-11-05</manufacturedDate>
+            <vin>TMBAG7NXXP0159083</vin>
+            <dealer iri="http://example.org/resource/dealership/brno"/>
+        </car>
+        <car iri="http://example.org/resource/car/6">
+            <color xml:lang="en">green</color>
+            <manufacturedDate>2024-05-14</manufacturedDate>
+            <vin>TMBJR7NS4R0030824</vin>
+            <buyer iri="http://example.org/resource/person/bruce-churkobesovich"/>
+        </car>
+    </carModel>
+
+    <carModel iri="http://example.org/resource/car-model/911-ii">
+        <modelName xml:lang="en">911 II</modelName>
+        <debutDate>1973-10-04</debutDate>
+        <enginePower>150</enginePower>
+        <car iri="http://example.org/resource/car/4">
+            <color xml:lang="en">red</color>
+            <manufacturedDate>1984-07-03</manufacturedDate>
+            <vin>WP0ZZZ911ES186091</vin>
+            <buyer iri="http://example.org/resource/person/bruce-churkobesovich"/>
+        </car>
+    </carModel>
+
+    <carModel iri="http://example.org/resource/car-model/matiz-i">
+        <modelName xml:lang="en">Matiz I</modelName>
+        <debutDate>1998-03-05</debutDate>
+        <enginePower>70</enginePower>
+        <car iri="http://example.org/resource/car/3">
+            <color xml:lang="en">purple</color>
+            <manufacturedDate>2022-05-20</manufacturedDate>
+            <vin>KLAMA48S3NB016613</vin>
+            <buyer iri="http://example.org/resource/person/alice-kucerova"/>
+        </car>
+        <car iri="http://example.org/resource/car/5">
+            <color xml:lang="en">white</color>
+            <manufacturedDate>2024-08-30</manufacturedDate>
+            <vin>KLAMA48SXRB390996</vin>
+            <dealer iri="http://example.org/resource/dealership/praha"/>
+        </car>
+    </carModel>
+
+    <carModel iri="http://example.org/resource/car-model/kodiaq-ii">
+        <modelName xml:lang="en">Kodiaq II</modelName>
+        <debutDate>2023-10-04</debutDate>
+        <enginePower>180</enginePower>
+    </carModel>
+
+</carModels>

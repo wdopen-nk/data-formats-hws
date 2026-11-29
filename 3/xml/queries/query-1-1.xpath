@@ -1,0 +1,3 @@
+(: Full names of the employees who work at the dealership that were founded first. :)
+//dealership[xs:date(foundedDate) = min(//dealership/xs:date(foundedDate))]
+    /employee/concat(firstName, ' ', lastName)
