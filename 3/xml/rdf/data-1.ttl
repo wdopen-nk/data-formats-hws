@@ -1,0 +1,43 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix ex: <http://example.org/vocabulary/> .
+
+<http://example.org/resource/dealership/praha> a schema:AutoDealer ;
+    schema:name "AutoCentrum Praha"@cs ;
+    schema:address "Pod Chodovem 1267/7, 140 00 Praha 4-Chodov"@cs ;
+    schema:foundingDate "2003-05-17"^^xsd:date .
+
+<http://example.org/resource/person/jan-novak> a ex:Employee, schema:Person ;
+    rdfs:label "Jan Novak"@en ;
+    schema:givenName "Jan"@en ;
+    schema:familyName "Novak"@en ;
+    vcard:hasTelephone <tel:+420774034587> ;
+    vcard:hasTelephone <tel:+420356756489> ;
+    schema:worksFor <http://example.org/resource/dealership/praha> .
+
+<http://example.org/resource/person/petra-maximoff> a ex:Employee, schema:Person ;
+    rdfs:label "Petra Maximoff"@en ;
+    schema:givenName "Petra"@en ;
+    schema:familyName "Maximoff"@en ;
+    vcard:hasTelephone <tel:+420602555666> ;
+    schema:worksFor <http://example.org/resource/dealership/praha> .
+
+<http://example.org/resource/dealership/brno> a schema:AutoDealer ;
+    schema:name "AutoCentrum Brno"@cs ;
+    schema:address "Poříčí 805/1c, 603 00 Brno-střed"@cs ;
+    schema:foundingDate "2009-03-12"^^xsd:date .
+
+<http://example.org/resource/person/thomas-wayne> a ex:Employee, schema:Person ;
+    rdfs:label "Thomas Wayne"@en ;
+    schema:givenName "Thomas"@en ;
+    schema:familyName "Wayne"@en ;
+    schema:worksFor <http://example.org/resource/dealership/brno> .
+
+<http://example.org/resource/dealership/ostrava> a schema:AutoDealer ;
+    schema:name "AutoCentrum Ostrava"@cs ;
+    schema:address "Cihelní 3160/49b, 702 00 Moravská Ostrava a Přívoz"@cs ;
+    schema:foundingDate "2016-10-03"^^xsd:date .
+

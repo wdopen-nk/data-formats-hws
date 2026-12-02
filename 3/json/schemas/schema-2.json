@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hierarchy 2: customers and the dealerships they are regular customers of",
+  "description": "A customer can exist without any dealership, so customers form their own hierarchy. Dealerships are stored in hierarchy 1 and are only referenced here by their IRI.",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "description": "JSON-LD context mapping this JSON to RDF"
+    },
+    "customers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/customer" }
+    }
+  },
+  "required": ["customers"],
+  "additionalProperties": false,
+
+  "$defs": {
+    "text": {
+      "description": "Text in one or more natural languages: language tag -> text, e.g. {\"en\": \"Bruce\"}",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "dealershipIri": {
+      "type": "string",
+      "pattern": "^http://example\\.org/resource/dealership/[a-z0-9-]+$"
+    },
+    "personIri": {
+      "type": "string",
+      "pattern": "^http://example\\.org/resource/person/[a-z0-9-]+$"
+    },
+    "phoneNumber": {
+      "description": "Phone number as a tel: IRI, e.g. tel:+420603777888",
+      "type": "string",
+      "pattern": "^tel:\\+[0-9]{8,15}$"
+    },
+
+    "person": {
+      "description": "Person (abstract in the conceptual model)",
+      "type": "object",
+      "properties": {
+        "iri": { "$ref": "#/$defs/personIri" },
+        "label": { "$ref": "#/$defs/text" },
+        "firstName": { "$ref": "#/$defs/text" },
+        "lastName": { "$ref": "#/$defs/text" },
+        "phoneNumbers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/phoneNumber" }
+        }
+      },
+      "required": ["iri", "label", "firstName", "lastName"]
+    },
+    "customer": {
+      "description": "Customer: a Person plus the dealerships it is a regular customer of",
+      "allOf": [ { "$ref": "#/$defs/person" } ],
+      "properties": {
+        "type": { "const": ["Customer", "Person"] },
+        "regularCustomerOf": {
+          "description": "regular customer: 0..* dealerships (stored in hierarchy 1) per customer",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/dealershipIri" }
+        }
+      },
+      "required": ["type"],
+      "unevaluatedProperties": false
+    }
+  }
+}

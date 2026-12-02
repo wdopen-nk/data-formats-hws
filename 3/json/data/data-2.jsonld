@@ -1,0 +1,34 @@
+{
+  "customers": [
+    {
+      "iri": "http://example.org/resource/person/bruce-churkobesovich",
+      "type": ["Customer", "Person"],
+      "label": { "en": "Bruce Churkobesovich" },
+      "firstName": { "en": "Bruce" },
+      "lastName": { "en": "Churkobesovich" },
+      "phoneNumbers": ["tel:+420603777888"],
+      "regularCustomerOf": [
+        "http://example.org/resource/dealership/praha",
+        "http://example.org/resource/dealership/brno"
+      ]
+    },
+    {
+      "iri": "http://example.org/resource/person/martin-prochazka",
+      "type": ["Customer", "Person"],
+      "label": { "en": "Martin Prochazka" },
+      "firstName": { "en": "Martin" },
+      "lastName": { "en": "Prochazka" },
+      "regularCustomerOf": [
+        "http://example.org/resource/dealership/praha"
+      ]
+    },
+    {
+      "iri": "http://example.org/resource/person/alice-kucerova",
+      "type": ["Customer", "Person"],
+      "label": { "en": "Alice Kucerova" },
+      "firstName": { "en": "Alice" },
+      "lastName": { "en": "Kucerova" },
+      "phoneNumbers": ["tel:+420604999345"]
+    }
+  ]
+}

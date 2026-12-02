@@ -1,0 +1,52 @@
+{
+  "dealerships": [
+    {
+      "iri": "http://example.org/resource/dealership/praha",
+      "type": "Dealership",
+      "name": { "cs": "AutoCentrum Praha" },
+      "address": { "cs": "Pod Chodovem 1267/7, 140 00 Praha 4-Chodov" },
+      "foundedDate": "2003-05-17",
+      "employees": [
+        {
+          "iri": "http://example.org/resource/person/jan-novak",
+          "type": ["Employee", "Person"],
+          "label": { "en": "Jan Novak" },
+          "firstName": { "en": "Jan" },
+          "lastName": { "en": "Novak" },
+          "phoneNumbers": ["tel:+420774034587", "tel:+420356756489"]
+        },
+        {
+          "iri": "http://example.org/resource/person/petra-maximoff",
+          "type": ["Employee", "Person"],
+          "label": { "en": "Petra Maximoff" },
+          "firstName": { "en": "Petra" },
+          "lastName": { "en": "Maximoff" },
+          "phoneNumbers": ["tel:+420602555666"]
+        }
+      ]
+    },
+    {
+      "iri": "http://example.org/resource/dealership/brno",
+      "type": "Dealership",
+      "name": { "cs": "AutoCentrum Brno" },
+      "address": { "cs": "Poříčí 805/1c, 603 00 Brno-střed" },
+      "foundedDate": "2009-03-12",
+      "employees": [
+        {
+          "iri": "http://example.org/resource/person/thomas-wayne",
+          "type": ["Employee", "Person"],
+          "label": { "en": "Thomas Wayne" },
+          "firstName": { "en": "Thomas" },
+          "lastName": { "en": "Wayne" }
+        }
+      ]
+    },
+    {
+      "iri": "http://example.org/resource/dealership/ostrava",
+      "type": "Dealership",
+      "name": { "cs": "AutoCentrum Ostrava" },
+      "address": { "cs": "Cihelní 3160/49b, 702 00 Moravská Ostrava a Přívoz" },
+      "foundedDate": "2016-10-03"
+    }
+  ]
+}

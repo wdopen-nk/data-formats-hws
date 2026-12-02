@@ -1,0 +1,92 @@
+{
+  "carModels": [
+    {
+      "iri": "http://example.org/resource/car-model/octavia-iv",
+      "type": "CarModel",
+      "modelName": { "en": "Octavia IV" },
+      "debutDate": "2019-11-11",
+      "enginePower": 110,
+      "cars": [
+        {
+          "iri": "http://example.org/resource/car/1",
+          "type": "Car",
+          "label": { "en": "Black Octavia IV" },
+          "color": { "en": "black" },
+          "manufacturedDate": "2024-02-12",
+          "vin": "TMBAJ7NXXR0526018",
+          "dealer": "http://example.org/resource/dealership/praha"
+        },
+        {
+          "iri": "http://example.org/resource/car/2",
+          "type": "Car",
+          "label": { "en": "Silver Octavia IV" },
+          "color": { "en": "silver" },
+          "manufacturedDate": "2023-11-05",
+          "vin": "TMBAG7NXXP0159083",
+          "dealer": "http://example.org/resource/dealership/brno"
+        },
+        {
+          "iri": "http://example.org/resource/car/6",
+          "type": "Car",
+          "label": { "en": "Green Octavia IV" },
+          "color": { "en": "green" },
+          "manufacturedDate": "2024-05-14",
+          "vin": "TMBJR7NS4R0030824",
+          "buyer": "http://example.org/resource/person/bruce-churkobesovich"
+        }
+      ]
+    },
+    {
+      "iri": "http://example.org/resource/car-model/911-ii",
+      "type": "CarModel",
+      "modelName": { "en": "911 II" },
+      "debutDate": "1973-10-04",
+      "enginePower": 150,
+      "cars": [
+        {
+          "iri": "http://example.org/resource/car/4",
+          "type": "Car",
+          "label": { "en": "Red 911 II" },
+          "color": { "en": "red" },
+          "manufacturedDate": "1984-07-03",
+          "vin": "WP0ZZZ911ES186091",
+          "buyer": "http://example.org/resource/person/bruce-churkobesovich"
+        }
+      ]
+    },
+    {
+      "iri": "http://example.org/resource/car-model/matiz-i",
+      "type": "CarModel",
+      "modelName": { "en": "Matiz I" },
+      "debutDate": "1998-03-05",
+      "enginePower": 70,
+      "cars": [
+        {
+          "iri": "http://example.org/resource/car/3",
+          "type": "Car",
+          "label": { "en": "Purple Matiz I" },
+          "color": { "en": "purple" },
+          "manufacturedDate": "2022-05-20",
+          "vin": "KLAMA48S3NB016613",
+          "buyer": "http://example.org/resource/person/alice-kucerova"
+        },
+        {
+          "iri": "http://example.org/resource/car/5",
+          "type": "Car",
+          "label": { "en": "White Matiz I" },
+          "color": { "en": "white" },
+          "manufacturedDate": "2024-08-30",
+          "vin": "KLAMA48SXRB390996",
+          "dealer": "http://example.org/resource/dealership/praha"
+        }
+      ]
+    },
+    {
+      "iri": "http://example.org/resource/car-model/kodiaq-ii",
+      "type": "CarModel",
+      "modelName": { "en": "Kodiaq II" },
+      "debutDate": "2023-10-04",
+      "enginePower": 180
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hierarchy 1: dealerships and their full-time employees",
+  "description": "Every employee works full time for exactly one dealership (1..1), so employees are nested inside their dealership.",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "description": "JSON-LD context mapping this JSON to RDF"
+    },
+    "dealerships": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/dealership" }
+    }
+  },
+  "required": ["dealerships"],
+  "additionalProperties": false,
+
+  "$defs": {
+    "text": {
+      "description": "Text in one or more natural languages: language tag -> text, e.g. {\"cs\": \"AutoCentrum Praha\"}",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "dealershipIri": {
+      "type": "string",
+      "pattern": "^http://example\\.org/resource/dealership/[a-z0-9-]+$"
+    },
+    "personIri": {
+      "type": "string",
+      "pattern": "^http://example\\.org/resource/person/[a-z0-9-]+$"
+    },
+    "phoneNumber": {
+      "description": "Phone number as a tel: IRI, e.g. tel:+420774034587",
+      "type": "string",
+      "pattern": "^tel:\\+[0-9]{8,15}$"
+    },
+
+    "person": {
+      "description": "Person (abstract in the conceptual model)",
+      "type": "object",
+      "properties": {
+        "iri": { "$ref": "#/$defs/personIri" },
+        "label": { "$ref": "#/$defs/text" },
+        "firstName": { "$ref": "#/$defs/text" },
+        "lastName": { "$ref": "#/$defs/text" },
+        "phoneNumbers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/phoneNumber" }
+        }
+      },
+      "required": ["iri", "label", "firstName", "lastName"]
+    },
+    "employee": {
+      "description": "Employee: a Person with no attributes of its own",
+      "allOf": [ { "$ref": "#/$defs/person" } ],
+      "properties": {
+        "type": { "const": ["Employee", "Person"] }
+      },
+      "required": ["type"],
+      "unevaluatedProperties": false
+    },
+    "dealership": {
+      "type": "object",
+      "properties": {
+        "iri": { "$ref": "#/$defs/dealershipIri" },
+        "type": { "const": "Dealership" },
+        "name": { "$ref": "#/$defs/text" },
+        "address": { "$ref": "#/$defs/text" },
+        "foundedDate": { "$ref": "#/$defs/date" },
+        "employees": {
+          "description": "full-time employee: 0..* employees per dealership",
+          "type": "array",
+          "items": { "$ref": "#/$defs/employee" }
+        }
+      },
+      "required": ["iri", "type", "name", "address", "foundedDate"],
+      "additionalProperties": false
+    }
+  }
+}
