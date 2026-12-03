@@ -1,0 +1,46 @@
+PREFIX ex:     <http://example.org/vocabulary/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX vcard:  <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+<http://example.org/resource/person/thomas-wayne>
+        a                  schema:Person , ex:Employee;
+        rdfs:label         "Thomas Wayne"@en;
+        schema:familyName  "Wayne"@en;
+        schema:givenName   "Thomas"@en;
+        schema:worksFor    <http://example.org/resource/dealership/brno> .
+
+<http://example.org/resource/person/petra-maximoff>
+        a                   schema:Person , ex:Employee;
+        rdfs:label          "Petra Maximoff"@en;
+        schema:familyName   "Maximoff"@en;
+        schema:givenName    "Petra"@en;
+        schema:worksFor     <http://example.org/resource/dealership/praha>;
+        vcard:hasTelephone  <tel:+420602555666> .
+
+<http://example.org/resource/person/jan-novak>
+        a                   schema:Person , ex:Employee;
+        rdfs:label          "Jan Novak"@en;
+        schema:familyName   "Novak"@en;
+        schema:givenName    "Jan"@en;
+        schema:worksFor     <http://example.org/resource/dealership/praha>;
+        vcard:hasTelephone  <tel:+420356756489> , <tel:+420774034587> .
+
+<http://example.org/resource/dealership/praha>
+        a                    schema:AutoDealer;
+        schema:address       "Pod Chodovem 1267/7, 140 00 Praha 4-Chodov"@cs;
+        schema:foundingDate  "2003-05-17"^^xsd:date;
+        schema:name          "AutoCentrum Praha"@cs .
+
+<http://example.org/resource/dealership/ostrava>
+        a                    schema:AutoDealer;
+        schema:address       "Cihelní 3160/49b, 702 00 Moravská Ostrava a Přívoz"@cs;
+        schema:foundingDate  "2016-10-03"^^xsd:date;
+        schema:name          "AutoCentrum Ostrava"@cs .
+
+<http://example.org/resource/dealership/brno>
+        a                    schema:AutoDealer;
+        schema:address       "Poříčí 805/1c, 603 00 Brno-střed"@cs;
+        schema:foundingDate  "2009-03-12"^^xsd:date;
+        schema:name          "AutoCentrum Brno"@cs .

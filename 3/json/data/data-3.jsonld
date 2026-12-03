@@ -1,4 +1,26 @@
 {
+  "@context": {
+    "@version": 1.1,
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    "ex": "http://example.org/vocabulary/",
+    "iri": "@id",
+    "type": "@type",
+    "carModels": "@graph",
+    "CarModel": "ex:CarModel",
+    "Car": "schema:Car",
+    "modelName": {"@id": "schema:name", "@container": "@language"},
+    "debutDate": {"@id": "schema:releaseDate", "@type": "xsd:date"},
+    "enginePower": {"@id": "ex:enginePower", "@type": "xsd:integer"},
+    "cars": {"@reverse": "schema:model"},
+    "label": {"@id": "rdfs:label", "@container": "@language"},
+    "color": {"@id": "schema:color", "@container": "@language"},
+    "manufacturedDate": {"@id": "schema:productionDate", "@type": "xsd:date"},
+    "vin": "schema:vehicleIdentificationNumber",
+    "dealer": {"@id": "ex:dealer", "@type": "@id"},
+    "buyer": {"@id": "ex:buyer", "@type": "@id"}
+  },
   "carModels": [
     {
       "iri": "http://example.org/resource/car-model/octavia-iv",

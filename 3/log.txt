@@ -1,0 +1,9 @@
+Rahman & Hassan - models
+Nihat – XPath queries, XML data
+Rahman – XSLT-HTML, XSLT-RDF
+Hasan – XML schemas, JSON queries
+Rahman & Nihat - JSON data, JSON queries
+Nihat & Hassan - rdf data, JSON schemas
+
+Rahman & Nihat – Final version of XML folder 
+Nihat & Rahman & Hassan - Final version of JSON folder

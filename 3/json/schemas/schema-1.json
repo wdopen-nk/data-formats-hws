@@ -5,7 +5,8 @@
   "type": "object",
   "properties": {
     "@context": {
-      "description": "JSON-LD context mapping this JSON to RDF"
+      "description": "JSON-LD context mapping this JSON to RDF",
+      "type": "object"
     },
     "dealerships": {
       "type": "array",
@@ -13,7 +14,7 @@
       "items": { "$ref": "#/$defs/dealership" }
     }
   },
-  "required": ["dealerships"],
+  "required": ["@context", "dealerships"],
   "additionalProperties": false,
 
   "$defs": {

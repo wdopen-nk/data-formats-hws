@@ -1,0 +1,26 @@
+PREFIX ex:     <http://example.org/vocabulary/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX vcard:  <http://www.w3.org/2006/vcard/ns#>
+
+<http://example.org/resource/person/martin-prochazka>
+        a                     schema:Person , ex:Customer;
+        rdfs:label            "Martin Prochazka"@en;
+        ex:regularCustomerOf  <http://example.org/resource/dealership/praha>;
+        schema:familyName     "Prochazka"@en;
+        schema:givenName      "Martin"@en .
+
+<http://example.org/resource/person/bruce-churkobesovich>
+        a                     schema:Person , ex:Customer;
+        rdfs:label            "Bruce Churkobesovich"@en;
+        ex:regularCustomerOf  <http://example.org/resource/dealership/brno> , <http://example.org/resource/dealership/praha>;
+        schema:familyName     "Churkobesovich"@en;
+        schema:givenName      "Bruce"@en;
+        vcard:hasTelephone    <tel:+420603777888> .
+
+<http://example.org/resource/person/alice-kucerova>
+        a                   schema:Person , ex:Customer;
+        rdfs:label          "Alice Kucerova"@en;
+        schema:familyName   "Kucerova"@en;
+        schema:givenName    "Alice"@en;
+        vcard:hasTelephone  <tel:+420604999345> .

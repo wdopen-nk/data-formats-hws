@@ -121,7 +121,7 @@ each car shows whether it is in stock (and where) or sold (and to whom)
         <xsl:apply-templates select="$customer/lastName"/>
     </xsl:template>
 
-    <!-- ==================== values ===============-->
+    <!-- ==================== values =============== -->
 
     <!-- text in a natural language -->
     <xsl:template match="*[@xml:lang]">

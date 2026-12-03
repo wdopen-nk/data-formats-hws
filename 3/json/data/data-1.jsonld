@@ -1,4 +1,26 @@
 {
+  "@context": {
+    "@version": 1.1,
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "ex": "http://example.org/vocabulary/",
+    "iri": "@id",
+    "type": "@type",
+    "dealerships": "@graph",
+    "Dealership": "schema:AutoDealer",
+    "Employee": "ex:Employee",
+    "Person": "schema:Person",
+    "name": {"@id": "schema:name", "@container": "@language"},
+    "address": {"@id": "schema:address", "@container": "@language"},
+    "foundedDate": {"@id": "schema:foundingDate", "@type": "xsd:date"},
+    "employees": {"@reverse": "schema:worksFor"},
+    "label": {"@id": "rdfs:label", "@container": "@language"},
+    "firstName": {"@id": "schema:givenName", "@container": "@language"},
+    "lastName": {"@id": "schema:familyName", "@container": "@language"},
+    "phoneNumbers": {"@id": "vcard:hasTelephone", "@type": "@id"}
+  },
   "dealerships": [
     {
       "iri": "http://example.org/resource/dealership/praha",

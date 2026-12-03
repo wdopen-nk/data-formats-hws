@@ -1,5 +1,5 @@
 (: IRIs of dealerships that are referenced by at least two customers as
-   their regular dealership. :)
+   their regular dealership :)
 for $dealership in distinct-values(//regularCustomerOf/@iri)
 return if (count(//customer[regularCustomerOf/@iri = $dealership]) >= 2)
        then $dealership
