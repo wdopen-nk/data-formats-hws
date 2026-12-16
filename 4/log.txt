@@ -1,0 +1,7 @@
+Rahman & Hassan - relational model
+Rahman & Nihat - data for csv
+Nihat & Hassan  - Initial version of csv
+Hassan - rdf dir
+Nihat & Rahman & Hassan - final version of csv relational model 
+
+

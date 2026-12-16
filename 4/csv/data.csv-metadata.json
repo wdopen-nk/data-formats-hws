@@ -10,7 +10,6 @@
   "dc:description": "Car dealerships",
   "tables": [
     {
-      "@id": "https://example.org/car-dealerships/data-1.csv-metadata.json",
       "@type": "Table",
       "url": "data-1.csv",
       "tableSchema": {
@@ -64,7 +63,6 @@
       }
     },
     {
-      "@id": "https://example.org/car-dealerships/data-2.csv-metadata.json",
       "@type": "Table",
       "url": "data-2.csv",
       "tableSchema": {
@@ -120,7 +118,6 @@
       }
     },
     {
-      "@id": "https://example.org/car-dealerships/data-3.csv-metadata.json",
       "@type": "Table",
       "url": "data-3.csv",
       "tableSchema": {
@@ -166,7 +163,6 @@
       }
     },
     {
-      "@id": "https://example.org/car-dealerships/data-4.csv-metadata.json",
       "@type": "Table",
       "url": "data-4.csv",
       "tableSchema": {
@@ -219,7 +215,6 @@
       }
     },
     {
-      "@id": "https://example.org/car-dealerships/data-5.csv-metadata.json",
       "@type": "Table",
       "url": "data-5.csv",
       "tableSchema": {
@@ -255,7 +250,6 @@
       }
     },
     {
-      "@id": "https://example.org/car-dealerships/data-6.csv-metadata.json",
       "@type": "Table",
       "url": "data-6.csv",
       "tableSchema": {
@@ -305,7 +299,6 @@
       }
     },
     {
-      "@id": "https://example.org/car-dealerships/data-7.csv-metadata.json",
       "@type": "Table",
       "url": "data-7.csv",
       "tableSchema": {
@@ -358,7 +351,6 @@
       }
     },
     {
-      "@id": "https://example.org/car-dealerships/data-8.csv-metadata.json",
       "@type": "Table",
       "url": "data-8.csv",
       "tableSchema": {
