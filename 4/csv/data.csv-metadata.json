@@ -1,0 +1,477 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "@type": "TableGroup",
+  "@id": "https://example.org/car-dealerships/data.csv-metadata.json",
+  "dc:description": "Car dealerships",
+  "tables": [
+    {
+      "@id": "https://example.org/car-dealerships/data-1.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-1.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/dealership/{id}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "id",
+            "titles": "id",
+            "dc:description": "Dealership ID",
+            "required": true,
+            "datatype": "string",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "name": "name",
+            "titles": "name",
+            "dc:description": "Name of the dealership in Czech",
+            "required": true,
+            "datatype": "string",
+            "lang": "cs",
+            "propertyUrl": "schema:name"
+          },
+          {
+            "@type": "Column",
+            "name": "address",
+            "titles": "address",
+            "dc:description": "Address of the dealership in Czech",
+            "datatype": "string",
+            "lang": "cs",
+            "propertyUrl": "schema:address"
+          },
+          {
+            "@type": "Column",
+            "name": "foundedDate",
+            "titles": "foundedDate",
+            "dc:description": "Date when the dealership was founded",
+            "datatype": "date",
+            "propertyUrl": "schema:foundingDate"
+          },
+          {
+            "@type": "Column",
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "schema:AutoDealer"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "@id": "https://example.org/car-dealerships/data-2.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-2.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/person/{id}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "id",
+            "titles": "id",
+            "dc:description": "Person ID",
+            "required": true,
+            "datatype": "string",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "name": "label",
+            "titles": "label",
+            "dc:description": "Full name of the person",
+            "datatype": "string",
+            "lang": "en",
+            "propertyUrl": "rdfs:label"
+          },
+          {
+            "@type": "Column",
+            "name": "firstName",
+            "titles": "firstName",
+            "dc:description": "First name of the person",
+            "required": true,
+            "datatype": "string",
+            "lang": "en",
+            "propertyUrl": "schema:givenName"
+          },
+          {
+            "@type": "Column",
+            "name": "lastName",
+            "titles": "lastName",
+            "dc:description": "Last name of the person",
+            "required": true,
+            "datatype": "string",
+            "lang": "en",
+            "propertyUrl": "schema:familyName"
+          },
+          {
+            "@type": "Column",
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "schema:Person"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "@id": "https://example.org/car-dealerships/data-3.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-3.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/person/{personId}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "personId",
+            "titles": "personId",
+            "dc:description": "Person ID",
+            "required": true,
+            "datatype": "string",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "name": "phoneNumber",
+            "titles": "phoneNumber",
+            "dc:description": "Phone number of the person",
+            "required": true,
+            "datatype": {
+              "base": "string",
+              "format": "\\+[0-9]+"
+            },
+            "propertyUrl": "vcard:hasTelephone",
+            "valueUrl": "tel:{+phoneNumber}"
+          }
+        ],
+        "primaryKey": [
+          "personId",
+          "phoneNumber"
+        ],
+        "foreignKeys": [
+          {
+            "columnReference": "personId",
+            "reference": {
+              "resource": "data-2.csv",
+              "columnReference": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://example.org/car-dealerships/data-4.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-4.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/person/{personId}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "personId",
+            "titles": "personId",
+            "dc:description": "Person ID of the employee",
+            "required": true,
+            "datatype": "string",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "name": "dealershipId",
+            "titles": "dealershipId",
+            "dc:description": "Dealership where the employee works full time",
+            "required": true,
+            "datatype": "string",
+            "propertyUrl": "schema:worksFor",
+            "valueUrl": "http://example.org/resource/dealership/{dealershipId}"
+          },
+          {
+            "@type": "Column",
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/Employee"
+          }
+        ],
+        "primaryKey": "personId",
+        "foreignKeys": [
+          {
+            "columnReference": "personId",
+            "reference": {
+              "resource": "data-2.csv",
+              "columnReference": "id"
+            }
+          },
+          {
+            "columnReference": "dealershipId",
+            "reference": {
+              "resource": "data-1.csv",
+              "columnReference": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://example.org/car-dealerships/data-5.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-5.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/person/{personId}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "personId",
+            "titles": "personId",
+            "dc:description": "Person ID of the customer",
+            "required": true,
+            "datatype": "string",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/Customer"
+          }
+        ],
+        "primaryKey": "personId",
+        "foreignKeys": [
+          {
+            "columnReference": "personId",
+            "reference": {
+              "resource": "data-2.csv",
+              "columnReference": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://example.org/car-dealerships/data-6.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-6.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/person/{customerId}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "customerId",
+            "titles": "customerId",
+            "dc:description": "Person ID of the customer",
+            "required": true,
+            "datatype": "string",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "name": "dealershipId",
+            "titles": "dealershipId",
+            "dc:description": "Dealership the customer regularly buys from",
+            "required": true,
+            "datatype": "string",
+            "propertyUrl": "http://example.org/vocabulary/regularCustomerOf",
+            "valueUrl": "http://example.org/resource/dealership/{dealershipId}"
+          }
+        ],
+        "primaryKey": [
+          "customerId",
+          "dealershipId"
+        ],
+        "foreignKeys": [
+          {
+            "columnReference": "customerId",
+            "reference": {
+              "resource": "data-5.csv",
+              "columnReference": "personId"
+            }
+          },
+          {
+            "columnReference": "dealershipId",
+            "reference": {
+              "resource": "data-1.csv",
+              "columnReference": "id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://example.org/car-dealerships/data-7.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-7.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/car-model/{id}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "id",
+            "titles": "id",
+            "dc:description": "Car model ID",
+            "required": true,
+            "datatype": "string",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "name": "modelName",
+            "titles": "modelName",
+            "dc:description": "Name of the car model",
+            "required": true,
+            "datatype": "string",
+            "lang": "en",
+            "propertyUrl": "schema:name"
+          },
+          {
+            "@type": "Column",
+            "name": "debutDate",
+            "titles": "debutDate",
+            "dc:description": "Date when the model was released",
+            "datatype": "date",
+            "propertyUrl": "schema:releaseDate"
+          },
+          {
+            "@type": "Column",
+            "name": "enginePower",
+            "titles": "enginePower",
+            "dc:description": "Engine power in kW",
+            "datatype": "integer",
+            "propertyUrl": "http://example.org/vocabulary/enginePower"
+          },
+          {
+            "@type": "Column",
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/CarModel"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "@id": "https://example.org/car-dealerships/data-8.csv-metadata.json",
+      "@type": "Table",
+      "url": "data-8.csv",
+      "tableSchema": {
+        "@type": "Schema",
+        "aboutUrl": "http://example.org/resource/car/{id}",
+        "columns": [
+          {
+            "@type": "Column",
+            "name": "id",
+            "titles": "id",
+            "dc:description": "Car ID",
+            "required": true,
+            "datatype": "integer",
+            "suppressOutput": true
+          },
+          {
+            "@type": "Column",
+            "name": "label",
+            "titles": "label",
+            "dc:description": "Label of the car",
+            "datatype": "string",
+            "lang": "en",
+            "propertyUrl": "rdfs:label"
+          },
+          {
+            "@type": "Column",
+            "name": "color",
+            "titles": "color",
+            "dc:description": "Color of the car",
+            "datatype": "string",
+            "lang": "en",
+            "propertyUrl": "schema:color"
+          },
+          {
+            "@type": "Column",
+            "name": "manufacturedDate",
+            "titles": "manufacturedDate",
+            "dc:description": "Date when the car was manufactured",
+            "datatype": "date",
+            "propertyUrl": "schema:productionDate"
+          },
+          {
+            "@type": "Column",
+            "name": "vin",
+            "titles": "vin",
+            "dc:description": "Vehicle identification number",
+            "required": true,
+            "datatype": {
+              "base": "string",
+              "format": "[A-HJ-NPR-Z0-9]{17}"
+            },
+            "propertyUrl": "schema:vehicleIdentificationNumber"
+          },
+          {
+            "@type": "Column",
+            "name": "modelId",
+            "titles": "modelId",
+            "dc:description": "Model of the car",
+            "required": true,
+            "datatype": "string",
+            "propertyUrl": "schema:model",
+            "valueUrl": "http://example.org/resource/car-model/{modelId}"
+          },
+          {
+            "@type": "Column",
+            "name": "dealerId",
+            "titles": "dealerId",
+            "dc:description": "Dealership that has the car in stock (empty if sold)",
+            "datatype": "string",
+            "propertyUrl": "http://example.org/vocabulary/dealer",
+            "valueUrl": "http://example.org/resource/dealership/{dealerId}"
+          },
+          {
+            "@type": "Column",
+            "name": "buyerId",
+            "titles": "buyerId",
+            "dc:description": "Customer who bought the car (empty if in stock)",
+            "datatype": "string",
+            "propertyUrl": "http://example.org/vocabulary/buyer",
+            "valueUrl": "http://example.org/resource/person/{buyerId}"
+          },
+          {
+            "@type": "Column",
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "schema:Car"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "columnReference": "modelId",
+            "reference": {
+              "resource": "data-7.csv",
+              "columnReference": "id"
+            }
+          },
+          {
+            "columnReference": "dealerId",
+            "reference": {
+              "resource": "data-1.csv",
+              "columnReference": "id"
+            }
+          },
+          {
+            "columnReference": "buyerId",
+            "reference": {
+              "resource": "data-5.csv",
+              "columnReference": "personId"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

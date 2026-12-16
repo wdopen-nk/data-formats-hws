@@ -1,0 +1,136 @@
+@prefix ex: <http://example.org/vocabulary/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/resource/car-model/kodiaq-ii> a ex:CarModel;
+  ex:enginePower 180;
+  schema:name "Kodiaq II"@en;
+  schema:releaseDate "2023-10-04"^^xsd:date .
+
+<http://example.org/resource/car/1> a schema:Car;
+  rdfs:label "Black Octavia IV"@en;
+  ex:dealer <http://example.org/resource/dealership/praha>;
+  schema:color "black"@en;
+  schema:model <http://example.org/resource/car-model/octavia-iv>;
+  schema:productionDate "2024-02-12"^^xsd:date;
+  schema:vehicleIdentificationNumber "TMBAJ7NXXR0526018" .
+
+<http://example.org/resource/car/2> a schema:Car;
+  rdfs:label "Silver Octavia IV"@en;
+  ex:dealer <http://example.org/resource/dealership/brno>;
+  schema:color "silver"@en;
+  schema:model <http://example.org/resource/car-model/octavia-iv>;
+  schema:productionDate "2023-11-05"^^xsd:date;
+  schema:vehicleIdentificationNumber "TMBAG7NXXP0159083" .
+
+<http://example.org/resource/car/3> a schema:Car;
+  rdfs:label "Purple Matiz I"@en;
+  ex:buyer <http://example.org/resource/person/alice-kucerova>;
+  schema:color "purple"@en;
+  schema:model <http://example.org/resource/car-model/matiz-i>;
+  schema:productionDate "2022-05-20"^^xsd:date;
+  schema:vehicleIdentificationNumber "KLAMA48S3NB016613" .
+
+<http://example.org/resource/car/4> a schema:Car;
+  rdfs:label "Red 911 II"@en;
+  ex:buyer <http://example.org/resource/person/bruce-churkobesovich>;
+  schema:color "red"@en;
+  schema:model <http://example.org/resource/car-model/911-ii>;
+  schema:productionDate "1984-07-03"^^xsd:date;
+  schema:vehicleIdentificationNumber "WP0ZZZ911ES186091" .
+
+<http://example.org/resource/car/5> a schema:Car;
+  rdfs:label "White Matiz I"@en;
+  ex:dealer <http://example.org/resource/dealership/praha>;
+  schema:color "white"@en;
+  schema:model <http://example.org/resource/car-model/matiz-i>;
+  schema:productionDate "2024-08-30"^^xsd:date;
+  schema:vehicleIdentificationNumber "KLAMA48SXRB390996" .
+
+<http://example.org/resource/car/6> a schema:Car;
+  rdfs:label "Green Octavia IV"@en;
+  ex:buyer <http://example.org/resource/person/bruce-churkobesovich>;
+  schema:color "green"@en;
+  schema:model <http://example.org/resource/car-model/octavia-iv>;
+  schema:productionDate "2024-05-14"^^xsd:date;
+  schema:vehicleIdentificationNumber "TMBJR7NS4R0030824" .
+
+<http://example.org/resource/dealership/ostrava> a schema:AutoDealer;
+  schema:address "Cihelní 3160/49b, 702 00 Moravská Ostrava a Přívoz"@cs;
+  schema:foundingDate "2016-10-03"^^xsd:date;
+  schema:name "AutoCentrum Ostrava"@cs .
+
+<http://example.org/resource/person/jan-novak> a schema:Person,
+    ex:Employee;
+  rdfs:label "Jan Novak"@en;
+  schema:familyName "Novak"@en;
+  schema:givenName "Jan"@en;
+  schema:worksFor <http://example.org/resource/dealership/praha>;
+  vcard:hasTelephone <tel:+420774034587>,
+    <tel:+420356756489> .
+
+<http://example.org/resource/person/martin-prochazka> a schema:Person,
+    ex:Customer;
+  rdfs:label "Martin Prochazka"@en;
+  ex:regularCustomerOf <http://example.org/resource/dealership/praha>;
+  schema:familyName "Prochazka"@en;
+  schema:givenName "Martin"@en .
+
+<http://example.org/resource/person/petra-maximoff> a schema:Person,
+    ex:Employee;
+  rdfs:label "Petra Maximoff"@en;
+  schema:familyName "Maximoff"@en;
+  schema:givenName "Petra"@en;
+  schema:worksFor <http://example.org/resource/dealership/praha>;
+  vcard:hasTelephone <tel:+420602555666> .
+
+<http://example.org/resource/person/thomas-wayne> a schema:Person,
+    ex:Employee;
+  rdfs:label "Thomas Wayne"@en;
+  schema:familyName "Wayne"@en;
+  schema:givenName "Thomas"@en;
+  schema:worksFor <http://example.org/resource/dealership/brno> .
+
+<http://example.org/resource/car-model/911-ii> a ex:CarModel;
+  ex:enginePower 150;
+  schema:name "911 II"@en;
+  schema:releaseDate "1973-10-04"^^xsd:date .
+
+<http://example.org/resource/person/alice-kucerova> a schema:Person,
+    ex:Customer;
+  rdfs:label "Alice Kucerova"@en;
+  schema:familyName "Kucerova"@en;
+  schema:givenName "Alice"@en;
+  vcard:hasTelephone <tel:+420604999345> .
+
+<http://example.org/resource/car-model/matiz-i> a ex:CarModel;
+  ex:enginePower 70;
+  schema:name "Matiz I"@en;
+  schema:releaseDate "1998-03-05"^^xsd:date .
+
+<http://example.org/resource/person/bruce-churkobesovich> a schema:Person,
+    ex:Customer;
+  rdfs:label "Bruce Churkobesovich"@en;
+  ex:regularCustomerOf <http://example.org/resource/dealership/praha>,
+    <http://example.org/resource/dealership/brno>;
+  schema:familyName "Churkobesovich"@en;
+  schema:givenName "Bruce"@en;
+  vcard:hasTelephone <tel:+420603777888> .
+
+<http://example.org/resource/car-model/octavia-iv> a ex:CarModel;
+  ex:enginePower 110;
+  schema:name "Octavia IV"@en;
+  schema:releaseDate "2019-11-11"^^xsd:date .
+
+<http://example.org/resource/dealership/brno> a schema:AutoDealer;
+  schema:address "Poříčí 805/1c, 603 00 Brno-střed"@cs;
+  schema:foundingDate "2009-03-12"^^xsd:date;
+  schema:name "AutoCentrum Brno"@cs .
+
+<http://example.org/resource/dealership/praha> a schema:AutoDealer;
+  schema:address "Pod Chodovem 1267/7, 140 00 Praha 4-Chodov"@cs;
+  schema:foundingDate "2003-05-17"^^xsd:date;
+  schema:name "AutoCentrum Praha"@cs .

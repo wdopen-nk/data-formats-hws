@@ -1,0 +1,7 @@
+id,label,color,manufacturedDate,vin,modelId,dealerId,buyerId
+1,Black Octavia IV,black,2024-02-12,TMBAJ7NXXR0526018,octavia-iv,praha,
+2,Silver Octavia IV,silver,2023-11-05,TMBAG7NXXP0159083,octavia-iv,brno,
+3,Purple Matiz I,purple,2022-05-20,KLAMA48S3NB016613,matiz-i,,alice-kucerova
+4,Red 911 II,red,1984-07-03,WP0ZZZ911ES186091,911-ii,,bruce-churkobesovich
+5,White Matiz I,white,2024-08-30,KLAMA48SXRB390996,matiz-i,praha,
+6,Green Octavia IV,green,2024-05-14,TMBJR7NS4R0030824,octavia-iv,,bruce-churkobesovich
